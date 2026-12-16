@@ -207,7 +207,7 @@ dependencies = [
 
 [[package]]
 name = "anti-sun"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "arboard",
  "chacha20poly1305",
@@ -229,7 +229,7 @@ dependencies = [
 
 [[package]]
 name = "anti-sun-setup"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "dirs",
  "eframe",
