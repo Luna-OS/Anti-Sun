@@ -71,7 +71,17 @@ Les **minuteurs** fonctionnent sur n'importe quelle ligne : `timer`, `timer 5`, 
 - La clé (`key.bin`) est liée à votre compte Windows via **DPAPI** – aucun mot de passe nécessaire.
 - Emplacement : `%APPDATA%\AntiSun`
 
-## 🛠️ Installer / compiler
+## 💿 Installer
+
+Téléchargez **`Anti-Sun-Setup.exe`** depuis les [Releases](https://github.com/Luna-OS/Anti-Sun/releases) et lancez-le. Pas de droits administrateur, pas de pub, pas de suivant-suivant-terminer – l'installateur est une petite éclipse : pendant l'installation, la lune glisse devant le soleil.
+
+<div align="center"><img src="setup-fr.png" width="720" alt="Anti Sun Setup"></div>
+
+- S'installe dans `%LOCALAPPDATA%\Programs\Anti Sun`, avec une entrée dans le menu Démarrer et un raccourci sur le bureau (facultatif).
+- **Supprimer :** Paramètres Windows → Applications → Anti Sun. Le soleil se lève à nouveau ; vos notes restent, sauf si vous choisissez de les supprimer aussi.
+- Sans fenêtre : `Anti-Sun-Setup.exe --silent` (et `--no-desktop`), supprimer avec `uninstall.exe --uninstall --silent`.
+
+## 🛠️ Compiler soi-même
 
 Prérequis : [Rust](https://rustup.rs) (stable).
 
@@ -84,6 +94,15 @@ Le fichier final se trouve dans `target/release/anti-sun.exe` – il suffit de l
 ```bash
 cargo test
 ```
+
+Compiler l'installateur (il embarque l'application) :
+
+```bash
+cargo build --release -p anti-sun
+cargo build --release -p anti-sun-setup
+```
+
+→ `target/release/anti-sun-setup.exe`. À chaque push, GitHub Actions compile et teste les deux sous Windows ; avec un tag `v*`, l'installateur est joint automatiquement à la release.
 
 <details>
 <summary><b>📁 Structure du projet</b></summary>
@@ -100,6 +119,7 @@ cargo test
 | `src/theme.rs`, `src/theme_data.rs` | thèmes et fichiers de thème |
 | `src/store.rs`, `src/crypto.rs` | enregistrement et chiffrement |
 | `src/hotkey.rs`, `src/tray.rs` | raccourci global, icône de notification |
+| `installer/` | l'installateur (interface éclipse, installer/supprimer) |
 | `MECHANICS.md` | d'où viennent les valeurs |
 
 </details>

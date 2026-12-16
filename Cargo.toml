@@ -5,6 +5,9 @@ edition = "2021"
 description = "Anti Sun - a free, fast scratchpad for Windows inspired by keyword-driven note apps"
 license = "MIT"
 
+[workspace]
+members = ["installer"]
+
 [[bin]]
 name = "anti-sun"
 path = "src/main.rs"

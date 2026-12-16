@@ -71,7 +71,17 @@ Los **temporizadores** funcionan en cualquier línea: `timer`, `timer 5`, `timer
 - La clave (`key.bin`) está vinculada a tu cuenta de Windows mediante **DPAPI** – no hace falta contraseña.
 - Ubicación: `%APPDATA%\AntiSun`
 
-## 🛠️ Instalar / compilar
+## 💿 Instalar
+
+Descarga **`Anti-Sun-Setup.exe`** desde [Releases](https://github.com/Luna-OS/Anti-Sun/releases) y ejecútalo. Sin permisos de administrador, sin anuncios, sin siguiente-siguiente-finalizar – el instalador es un pequeño eclipse: al instalar, la luna se desliza delante del sol.
+
+<div align="center"><img src="setup-es.png" width="720" alt="Anti Sun Setup"></div>
+
+- Se instala en `%LOCALAPPDATA%\Programs\Anti Sun`, con entrada en el menú Inicio y acceso directo en el escritorio (opcional).
+- **Quitar:** Configuración de Windows → Aplicaciones → Anti Sun. El sol vuelve a salir; tus notas se quedan, salvo que decidas borrarlas también.
+- Sin ventana: `Anti-Sun-Setup.exe --silent` (y `--no-desktop`), quitar con `uninstall.exe --uninstall --silent`.
+
+## 🛠️ Compilarlo tú mismo
 
 Requisito: [Rust](https://rustup.rs) (stable).
 
@@ -84,6 +94,15 @@ El archivo final está en `target/release/anti-sun.exe` – basta con ejecutarlo
 ```bash
 cargo test
 ```
+
+Compilar el instalador (lleva la app dentro):
+
+```bash
+cargo build --release -p anti-sun
+cargo build --release -p anti-sun-setup
+```
+
+→ `target/release/anti-sun-setup.exe`. En cada push, GitHub Actions compila y prueba ambos en Windows; con una etiqueta `v*` el instalador se adjunta automáticamente a la release.
 
 <details>
 <summary><b>📁 Estructura del proyecto</b></summary>
@@ -100,6 +119,7 @@ cargo test
 | `src/theme.rs`, `src/theme_data.rs` | temas y archivos de tema |
 | `src/store.rs`, `src/crypto.rs` | guardado y cifrado |
 | `src/hotkey.rs`, `src/tray.rs` | atajo global, icono de bandeja |
+| `installer/` | el instalador (interfaz de eclipse, instalar/quitar) |
 | `MECHANICS.md` | de dónde vienen los valores |
 
 </details>
