@@ -1,32 +1,77 @@
-<img src="assets/logo.png" width="64" alt="Anti Sun Logo">
+<div align="center">
+
+<img src="assets/logo.png" width="96" alt="Anti Sun Logo">
 
 # Anti Sun
 
-Ein kostenloser, schneller Notizblock für Windows: eine Notiz nach der anderen, nichts benennen, nichts sortieren – einfach schreiben. Schlüsselwörter in der ersten Zeile machen aus einer Notiz einen Rechner, eine Checkliste oder einen Timer.
+**Der schnelle, kostenlose Notizblock für Windows.**<br>
+Nichts benennen, nichts sortieren – einfach schreiben.
 
-## Funktionen
+[![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-6e56cf?style=flat-square)](LICENSE)
+[![Rust](https://img.shields.io/badge/Rust-stable-orange?style=flat-square&logo=rust)](https://rustup.rs)
+![Plattform](https://img.shields.io/badge/Plattform-Windows-0078d4?style=flat-square&logo=windows)
+[![Version](https://img.shields.io/badge/Version-1.0.0-2ea44f?style=flat-square)](Cargo.toml)
 
-- **Notizstapel** – Strg+N neu, Alt+← / Alt+→ blättern (auch Strg+Ü / Strg++ auf deutscher Tastatur oder mit zwei Fingern wischen), Strg+D löschen (landet in „der Leere“ und lässt sich zurückholen), Strg+1 zur neuesten, Strg+Umschalt+1 nach vorne holen.
-- **9 feste Plätze** (Merkur … Pluto) – Alt+1…9 springt hin, Alt+Umschalt+Zahl steckt die aktuelle Notiz hinein.
-- **Schlüsselwörter** in der ersten Zeile:
-  - `math` – Zeilen mit `=` werden berechnet, `name: wert` definiert Variablen, Einheiten und Währungen umrechnen (`89 miles to km =`, `$32 USD to EUR =`).
-  - `sum`, `avg`, `count` – addieren, mitteln, zählen.
-  - `list: Titel` – jede Zeile wird eine Checkbox, `/x` hakt ab.
-  - `code: py` – Syntax-Hervorhebung.
-  - `paste` – AutoPaste: alles, was du kopierst, wird gesammelt.
-- **Timer** in jeder Zeile: `timer`, `timer 5`, `timer 3:30`, `timer pomo`, `timer 52 17`, `timer breathe`, `timer p/r/s`.
-- **Über 100 Befehle** mit `/` am Zeilenende: Datum, Würfel, Zufall, Groß/klein, Sortieren, Filtern, Regex, JSON, Finanzen, Business, Vorlagen.
-- **13 Themes** (Farben aus dem Original) plus eigene Themes als JSON-Datei, getrennt für hell/dunkel und für die festen Plätze.
-- Suche (Strg+F), immer im Vordergrund (Strg+P), Export (Strg+E), globales Tastenkürzel Strg+Umschalt+Leertaste, Strg+H für Hilfe; ein kurzes Tutorial erscheint beim ersten Start (Einstellungen → Allgemein → Tutorial nochmal zeigen).
-- Tray-Icon im Infobereich: Linksklick/„Öffnen“ zeigt das Fenster, „Beenden“ schließt Anti Sun; X verbirgt das Fenster.
-- Alles wird automatisch gespeichert unter `%APPDATA%\AntiSun`.
-- **Post-Quanten-sicher verschlüsselt:** Notizen liegen nur verschlüsselt auf der Platte (`notes.enc`, XChaCha20-Poly1305 mit 256-Bit-Schlüssel, neue Nonce bei jedem Speichern). Es gibt keinen Public-Key-Schritt, den ein Quantencomputer (Shor) brechen könnte; gegen Grover bleiben 128 Bit Sicherheit. Der Schlüssel (`key.bin`) ist per Windows-DPAPI an dein Benutzerkonto gebunden – kein Passwort nötig. Keine Netzwerkverbindungen, keine Konten.
+**Deutsch** · [English](docs/README.en.md) · [Español](docs/README.es.md) · [Français](docs/README.fr.md)
 
-## Auf GitHub hochladen
+<img src="docs/screenshot-de.png" width="340" alt="Anti Sun Screenshot">
 
-Für das Repository den gesamten Inhalt dieses Ordners hinzufügen: `src/`, `Cargo.toml`, `Cargo.lock`, `README.md`, `CLAUDE.md`, `MECHANICS.md`, `mechanics.json` und `LICENSE`. Der Eintrag `.gitignore` schließt `target/` (Build-Dateien), `shots/` (Screenshots) und temporäre Dateien automatisch aus. Persönliche Notizen aus `%APPDATA%\\AntiSun` liegen außerhalb dieses Ordners und gehören nicht ins Repository.
+</div>
 
-## Bauen
+---
+
+## ✨ Was ist Anti Sun?
+
+Eine Notiz nach der anderen, wie ein Stapel Zettel. Ein Schlüsselwort in der ersten Zeile macht aus einer Notiz einen **Rechner**, eine **Checkliste** oder einen **Timer**. Alles wird automatisch und verschlüsselt gespeichert – ohne Konto, ohne Cloud, ohne Kosten.
+
+## 🔑 Schlüsselwörter
+
+Schreib eines davon in die erste Zeile einer Notiz:
+
+| Schlüsselwort | Was passiert | Beispiel |
+|---|---|---|
+| `math` | Zeilen mit `=` werden berechnet, `name: wert` legt Variablen an, Einheiten & Währungen werden umgerechnet | `89 miles to km =` |
+| `sum` · `avg` · `count` | addieren, mitteln, zählen | `sum` |
+| `list: Titel` | jede Zeile wird eine Checkbox, `/x` hakt ab | `list: Einkauf` |
+| `code: py` | Syntax-Hervorhebung | `code: rs` |
+| `paste` | AutoPaste – alles, was du kopierst, landet hier | `paste` |
+
+**Timer** gehen in jeder Zeile: `timer`, `timer 5`, `timer 3:30`, `timer pomo`, `timer 52 17`, `timer breathe`.
+
+## 🧰 Funktionen
+
+- 📚 **Notizstapel** – blättern, löschen (landet in „der Leere“ und lässt sich zurückholen), nach vorne holen.
+- 🪐 **9 feste Plätze** (Merkur … Pluto) – `Alt+1…9` springt hin, `Alt+Umschalt+Zahl` legt die Notiz ab.
+- ⚡ **Über 100 `/`-Befehle** am Zeilenende: Datum, Würfel, Zufall, Groß/klein, Sortieren, Filtern, Regex, JSON, Finanzen, Vorlagen …
+- 🎨 **13 Themes** plus eigene Themes als JSON – getrennt für hell/dunkel und für die festen Plätze.
+- 🌍 **4 Sprachen** – Deutsch, English, Español, Français (wird automatisch erkannt, umstellbar in den Einstellungen).
+- 🔎 Suche, Export, immer im Vordergrund, Tray-Icon, globales Tastenkürzel und ein kurzes Tutorial beim ersten Start.
+
+## ⌨️ Tastenkürzel
+
+| Kürzel | Aktion |
+|---|---|
+| `Strg+N` | Neue Notiz |
+| `Alt+←` / `Alt+→` | Vorherige / nächste Notiz (auch `Strg+Ü` / `Strg++` oder wischen) |
+| `Strg+D` | Notiz löschen |
+| `Strg+F` | Suchen |
+| `Strg+P` | Immer im Vordergrund |
+| `Strg+1` | Zur neuesten Notiz |
+| `Strg+Umschalt+1` | Notiz nach vorne holen |
+| `Strg+E` | Notiz exportieren |
+| `Strg+,` | Einstellungen |
+| `Strg+Umschalt+Leertaste` | Anti Sun von überall zeigen / verstecken |
+| `Strg+H` / `F1` | Hilfe |
+
+## 🔒 Privatsphäre & Sicherheit
+
+- **Keine Netzwerkverbindungen, keine Konten, keine KI** – alles bleibt auf deinem Rechner.
+- Notizen liegen nur verschlüsselt auf der Platte (`notes.enc`, **XChaCha20-Poly1305**, 256-Bit-Schlüssel, neue Nonce bei jedem Speichern).
+- **Post-Quanten-sicher:** Es gibt keinen Public-Key-Schritt, den ein Quantencomputer (Shor) brechen könnte; gegen Grover bleiben 128 Bit Sicherheit.
+- Der Schlüssel (`key.bin`) ist per **Windows-DPAPI** an dein Benutzerkonto gebunden – kein Passwort nötig.
+- Speicherort: `%APPDATA%\AntiSun`
+
+## 🛠️ Installieren / Bauen
 
 Voraussetzung: [Rust](https://rustup.rs) (stable).
 
@@ -34,25 +79,31 @@ Voraussetzung: [Rust](https://rustup.rs) (stable).
 cargo build --release
 ```
 
-Die fertige Datei liegt dann unter `target/release/anti-sun.exe` – einfach starten, keine Installation nötig.
+Die fertige Datei liegt unter `target/release/anti-sun.exe` – einfach starten, keine Installation nötig.
 
-Tests: `cargo test`
+```bash
+cargo test
+```
 
-## Projektaufbau
+<details>
+<summary><b>📁 Projektaufbau</b></summary>
 
 | Datei | Inhalt |
 |---|---|
 | `src/main.rs` | Start, Fenster, `--screenshot <datei.png>` |
 | `src/app.rs` | Fenster, Werkzeugleiste, Editor, Suche, Einstellungen, Plätze, Timer-Anzeige |
-| `src/style.rs` | Schlüsselwörter erkennen, Text einfärben (Überschriften, Checkboxen, Links, Code) |
+| `src/style.rs` | Schlüsselwörter erkennen, Text einfärben |
 | `src/calc.rs` | `math`, `sum`, `avg`, `count`, Einheiten, Währungen |
 | `src/timer.rs` | Stoppuhr, Countdown, Pomodoro, Atmen |
 | `src/commands.rs` | alle `/`-Befehle |
+| `src/i18n.rs`, `src/tutorial.rs` | Übersetzungen und Tutorial |
 | `src/theme.rs`, `src/theme_data.rs` | Themes und Theme-Dateien |
-| `src/store.rs` | Notizen und Einstellungen speichern |
-| `src/hotkey.rs` | globales Tastenkürzel |
+| `src/store.rs`, `src/crypto.rs` | Speichern und Verschlüsselung |
+| `src/hotkey.rs`, `src/tray.rs` | globales Tastenkürzel, Tray-Icon |
 | `MECHANICS.md` | woher die Werte stammen |
 
-## Lizenz
+</details>
 
-MIT – siehe `LICENSE`.
+## 📄 Lizenz
+
+[MIT](LICENSE) – mach damit, was du willst.

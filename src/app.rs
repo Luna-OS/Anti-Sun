@@ -98,12 +98,15 @@ impl AntiSun {
                 }
             };
             let s = store::load_settings();
+            crate::i18n::set_language(&s.language);
             if d.notes.is_empty() {
                 d = tutorial_notes();
             }
             (d, s)
         } else {
-            (demo_notes(), Settings::default())
+            let s = Settings::default();
+            crate::i18n::set_language(&s.language);
+            (demo_notes(), s)
         };
         let mut app = AntiSun {
             data,
@@ -2460,11 +2463,18 @@ fn tutorial_notes() -> NoteFile {
 
 fn demo_notes() -> NoteFile {
     let mut f = NoteFile::default();
+    // (guests, price per guest, invitations sent, order cake, shopping, milk, bread)
+    let (g, p, inv, cake, shop, milk, bread) = match crate::i18n::lang() {
+        1 => ("guests", "price per guest", "Invitations sent", "Order the cake", "Groceries", "Milk", "Bread"),
+        2 => ("invitados", "precio", "Invitaciones enviadas", "Encargar la tarta", "Compras", "Leche", "Pan"),
+        3 => ("invités", "prix par invité", "Invitations envoyées", "Commander le gâteau", "Courses", "Lait", "Pain"),
+        _ => ("gäste", "preis pro gast", "Einladungen verschickt", "Kuchen bestellen", "Einkauf", "Milch", "Brot"),
+    };
     f.notes.push(Note::new(
         1,
-        "math\n\n240 + (23 / 8) * 6 =\n\ngäste: 5\npreis pro gast: $34\ngäste * preis pro gast =\n\n89 miles to km =\n32 oz to lbs =\n\n- [x] Einladungen verschickt\n- [ ] Kuchen bestellen\n\nhttps://example.com",
+        &format!("math\n\n240 + (23 / 8) * 6 =\n\n{g}: 5\n{p}: $34\n{g} * {p} =\n\n89 miles to km =\n32 oz to lbs =\n\n- [x] {inv}\n- [ ] {cake}\n\nhttps://example.com"),
     ));
-    f.notes.push(Note::new(2, "list: Einkauf\n- [ ] Milch\n- [x] Brot"));
+    f.notes.push(Note::new(2, &format!("list: {shop}\n- [ ] {milk}\n- [x] {bread}")));
     let mut s = Note::new(3, "# Merkur\nFeste Notiz");
     s.slot = Some(1);
     f.notes.push(s);
