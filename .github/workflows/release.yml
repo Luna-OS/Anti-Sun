@@ -1,0 +1,79 @@
+name: Release
+
+# Startet von Hand (Actions → Release → Run workflow) oder per API:
+#   gh api -X POST repos/Luna-OS/Anti-Sun/actions/workflows/release.yml/dispatches -f ref=main -f 'inputs[version]=1.0.2'
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version / Tag, z. B. 1.0.2 (muss zur Version in Cargo.toml passen)"
+        required: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Version prüfen
+        shell: pwsh
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          $want = $env:VERSION.TrimStart('v')
+          $have = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
+          $setup = (Select-String -Path installer/Cargo.toml -Pattern '^version = "(.+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
+          if ($want -ne $have -or $want -ne $setup) { throw "Tag $env:VERSION passt nicht zu Cargo.toml ($have) / installer ($setup)" }
+          Write-Host "Version $want ok"
+
+      - name: Tests
+        run: cargo test --release -p anti-sun
+
+      - name: App bauen
+        run: cargo build --release -p anti-sun
+
+      - name: Setup bauen
+        run: cargo build --release -p anti-sun-setup
+
+      - name: Installer testen (installieren + entfernen)
+        shell: pwsh
+        run: |
+          $p = Start-Process target/release/anti-sun-setup.exe -ArgumentList '--silent' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Installation fehlgeschlagen: $($p.ExitCode)" }
+          $dir = "$env:LOCALAPPDATA\Programs\Anti Sun"
+          if (!(Test-Path "$dir\anti-sun.exe")) { throw "anti-sun.exe fehlt" }
+          $u = Start-Process "$dir\uninstall.exe" -ArgumentList '--uninstall', '--silent' -Wait -PassThru
+          if ($u.ExitCode -ne 0) { throw "Deinstallation fehlgeschlagen: $($u.ExitCode)" }
+          Write-Host "Installer ok"
+
+      - run: Copy-Item target/release/anti-sun-setup.exe Anti-Sun-Setup.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: setup
+          path: Anti-Sun-Setup.exe
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: setup
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.version }}
+          name: Anti Sun ${{ inputs.version }}
+          target_commitish: ${{ github.sha }}
+          files: Anti-Sun-Setup.exe
+          generate_release_notes: true
+          body: |
+            ## Installieren
+            **`Anti-Sun-Setup.exe`** herunterladen und starten – kein Admin nötig. Ohne Fenster: `Anti-Sun-Setup.exe --silent`.
+
+            > Windows SmartScreen kann warnen, weil die Datei nicht signiert ist: *Weitere Informationen → Trotzdem ausführen*.

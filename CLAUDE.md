@@ -20,6 +20,7 @@ Never commit `target/`, `shots/` or anything from `%APPDATA%\AntiSun` (that is t
 - `cargo build` (debug) or `cargo build --release` → `target/release/anti-sun.exe`.
 - `cargo test` runs the calculator tests.
 - Setup: `cargo build --release -p anti-sun` then `cargo build --release -p anti-sun-setup`. `.github/workflows/windows.yml` builds and smoke-tests it on Windows (`--silent` install + uninstall).
+- Release: bump `version` in `Cargo.toml` and `installer/Cargo.toml`, merge, then run `.github/workflows/release.yml` (`gh api -X POST repos/Luna-OS/Anti-Sun/actions/workflows/release.yml/dispatches -f ref=main -f 'inputs[version]=X.Y.Z'`). It checks the version, builds, tests and creates the release with `Anti-Sun-Setup.exe`.
 - `anti-sun.exe --screenshot out.png` draws ~120 frames with demo notes (no personal data is read or written) and saves a PNG.
 
 ## Where things live
