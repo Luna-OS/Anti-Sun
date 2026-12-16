@@ -19,6 +19,7 @@ Never commit `target/`, `shots/` or anything from `%APPDATA%\AntiSun` (that is t
 
 - `cargo build` (debug) or `cargo build --release` → `target/release/anti-sun.exe`.
 - `cargo test` runs the calculator tests.
+- Setup: `cargo build --release -p anti-sun` then `cargo build --release -p anti-sun-setup`. `.github/workflows/windows.yml` builds and smoke-tests it on Windows (`--silent` install + uninstall).
 - `anti-sun.exe --screenshot out.png` draws ~120 frames with demo notes (no personal data is read or written) and saves a PNG.
 
 ## Where things live
@@ -29,6 +30,7 @@ Never commit `target/`, `shots/` or anything from `%APPDATA%\AntiSun` (that is t
 - `src/commands.rs` – the `/` commands (`COMMANDS` list + `run`).
 - `src/timer.rs` – timer grammar (`parse`) and state.
 - `src/theme.rs` + `src/theme_data.rs` – 13 built-in themes (24 colour slots each) and the custom-theme JSON format.
+- `installer/` – the setup (`anti-sun-setup`, workspace member): round eclipse UI in `main.rs`, file/shortcut/registry work in `install.rs`, texts in `text.rs`. `build.rs` packs `target/release/anti-sun.exe` (build that first). Preview: `anti-sun-setup --screenshot out.png --stage welcome|working|done --lang de`.
 - `src/store.rs` – data model and saving to `%APPDATA%\AntiSun\notes.json` / `settings.json`.
 - `MECHANICS.md` / `mechanics.json` – where each value came from (estimated values are marked).
 

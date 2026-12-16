@@ -1,0 +1,62 @@
+name: Windows
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Tests
+        run: cargo test --release -p anti-sun
+
+      - name: App bauen
+        run: cargo build --release -p anti-sun
+
+      - name: Setup bauen
+        run: cargo build --release -p anti-sun-setup
+
+      - name: Installer testen (installieren + entfernen)
+        shell: pwsh
+        run: |
+          $p = Start-Process target/release/anti-sun-setup.exe -ArgumentList '--silent' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Installation fehlgeschlagen: $($p.ExitCode)" }
+          $dir = "$env:LOCALAPPDATA\Programs\Anti Sun"
+          foreach ($f in 'anti-sun.exe', 'uninstall.exe') { if (!(Test-Path "$dir\$f")) { throw "$f fehlt" } }
+          if (!(Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Anti Sun.lnk")) { throw "Startmenü-Verknüpfung fehlt" }
+          reg query 'HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\AntiSun'
+          if ($LASTEXITCODE -ne 0) { throw "Eintrag unter Apps fehlt" }
+          $u = Start-Process "$dir\uninstall.exe" -ArgumentList '--uninstall', '--silent' -Wait -PassThru
+          if ($u.ExitCode -ne 0) { throw "Deinstallation fehlgeschlagen: $($u.ExitCode)" }
+          if (Test-Path "$dir\anti-sun.exe") { throw "anti-sun.exe noch da" }
+          Start-Sleep -Seconds 8
+          if (Test-Path $dir) { throw "Ordner noch da" }
+          reg query 'HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\AntiSun' 2>$null
+          if ($LASTEXITCODE -eq 0) { throw "Eintrag unter Apps noch da" }
+          $global:LASTEXITCODE = 0
+          Write-Host "Installer ok"
+
+      - name: Umbenennen
+        run: Copy-Item target/release/anti-sun-setup.exe Anti-Sun-Setup.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Anti-Sun-Setup
+          path: Anti-Sun-Setup.exe
+
+      - name: An Release anhängen
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Anti-Sun-Setup.exe

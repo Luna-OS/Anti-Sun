@@ -71,7 +71,17 @@ Schreib eines davon in die erste Zeile einer Notiz:
 - Der Schlüssel (`key.bin`) ist per **Windows-DPAPI** an dein Benutzerkonto gebunden – kein Passwort nötig.
 - Speicherort: `%APPDATA%\AntiSun`
 
-## 🛠️ Installieren / Bauen
+## 💿 Installieren
+
+Lade **`Anti-Sun-Setup.exe`** unter [Releases](https://github.com/Luna-OS/Anti-Sun/releases) herunter und starte sie. Kein Admin nötig, keine Werbung, kein Weiter-Weiter-Fertig – der Installer ist eine kleine Sonnenfinsternis: Beim Installieren schiebt sich der Mond vor die Sonne.
+
+<div align="center"><img src="docs/setup-de.png" width="720" alt="Anti Sun Setup"></div>
+
+- Installiert nach `%LOCALAPPDATA%\Programs\Anti Sun`, mit Startmenü-Eintrag und (optional) Desktop-Verknüpfung.
+- **Entfernen:** Windows-Einstellungen → Apps → Anti Sun. Dann geht die Sonne wieder auf; deine Notizen bleiben, außer du willst sie mitlöschen.
+- Ohne Fenster: `Anti-Sun-Setup.exe --silent` (dazu `--no-desktop`), entfernen mit `uninstall.exe --uninstall --silent`.
+
+## 🛠️ Selbst bauen
 
 Voraussetzung: [Rust](https://rustup.rs) (stable).
 
@@ -84,6 +94,15 @@ Die fertige Datei liegt unter `target/release/anti-sun.exe` – einfach starten,
 ```bash
 cargo test
 ```
+
+Setup bauen (packt die App mit ein):
+
+```bash
+cargo build --release -p anti-sun
+cargo build --release -p anti-sun-setup
+```
+
+→ `target/release/anti-sun-setup.exe`. Bei jedem Push baut und testet GitHub Actions beides auf Windows; bei einem Tag `v*` landet das Setup automatisch im Release.
 
 <details>
 <summary><b>📁 Projektaufbau</b></summary>
@@ -100,6 +119,7 @@ cargo test
 | `src/theme.rs`, `src/theme_data.rs` | Themes und Theme-Dateien |
 | `src/store.rs`, `src/crypto.rs` | Speichern und Verschlüsselung |
 | `src/hotkey.rs`, `src/tray.rs` | globales Tastenkürzel, Tray-Icon |
+| `installer/` | der Installer (Sonnenfinsternis-Oberfläche, Installieren/Entfernen) |
 | `MECHANICS.md` | woher die Werte stammen |
 
 </details>
