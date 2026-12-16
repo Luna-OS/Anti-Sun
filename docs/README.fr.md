@@ -10,7 +10,7 @@ Ne rien nommer, ne rien trier – juste écrire.
 [![Licence : MIT](https://img.shields.io/badge/Licence-MIT-6e56cf?style=flat-square)](../LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-stable-orange?style=flat-square&logo=rust)](https://rustup.rs)
 ![Plateforme](https://img.shields.io/badge/Plateforme-Windows-0078d4?style=flat-square&logo=windows)
-[![Version](https://img.shields.io/badge/Version-1.0.0-2ea44f?style=flat-square)](../Cargo.toml)
+[![Version](https://img.shields.io/badge/Version-1.0.1-2ea44f?style=flat-square)](../Cargo.toml)
 
 [Deutsch](../README.md) · [English](README.en.md) · [Español](README.es.md) · **Français**
 
