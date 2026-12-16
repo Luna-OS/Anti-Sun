@@ -10,7 +10,7 @@ Nichts benennen, nichts sortieren – einfach schreiben.
 [![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-6e56cf?style=flat-square)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-stable-orange?style=flat-square&logo=rust)](https://rustup.rs)
 ![Plattform](https://img.shields.io/badge/Plattform-Windows-0078d4?style=flat-square&logo=windows)
-[![Version](https://img.shields.io/badge/Version-1.0.0-2ea44f?style=flat-square)](Cargo.toml)
+[![Version](https://img.shields.io/badge/Version-1.0.1-2ea44f?style=flat-square)](Cargo.toml)
 
 **Deutsch** · [English](docs/README.en.md) · [Español](docs/README.es.md) · [Français](docs/README.fr.md)
 
