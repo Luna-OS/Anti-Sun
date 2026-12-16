@@ -1,6 +1,6 @@
 [package]
 name = "anti-sun"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2021"
 description = "Anti Sun - a free, fast scratchpad for Windows inspired by keyword-driven note apps"
 license = "MIT"

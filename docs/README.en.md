@@ -10,7 +10,7 @@ Never name, never sort – just write.
 [![License: MIT](https://img.shields.io/badge/License-MIT-6e56cf?style=flat-square)](../LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-stable-orange?style=flat-square&logo=rust)](https://rustup.rs)
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078d4?style=flat-square&logo=windows)
-[![Version](https://img.shields.io/badge/Version-1.0.1-2ea44f?style=flat-square)](../Cargo.toml)
+[![Version](https://img.shields.io/badge/Version-1.0.2-2ea44f?style=flat-square)](../Cargo.toml)
 
 [Deutsch](../README.md) · **English** · [Español](README.es.md) · [Français](README.fr.md)
 
