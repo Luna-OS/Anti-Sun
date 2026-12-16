@@ -3,7 +3,7 @@ name: Windows
 on:
   push:
     branches: [main]
-    tags: ["v*"]
+    tags: ["v*", "[0-9]*"]
   pull_request:
   workflow_dispatch:
 
@@ -56,7 +56,7 @@ jobs:
           path: Anti-Sun-Setup.exe
 
       - name: An Release anhängen
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           files: Anti-Sun-Setup.exe

@@ -102,7 +102,7 @@ cargo build --release -p anti-sun
 cargo build --release -p anti-sun-setup
 ```
 
-→ `target/release/anti-sun-setup.exe`. À chaque push, GitHub Actions compile et teste les deux sous Windows ; avec un tag `v*`, l'installateur est joint automatiquement à la release.
+→ `target/release/anti-sun-setup.exe`. À chaque push, GitHub Actions compile et teste les deux sous Windows ; avec un tag (`1.0.2` ou `v1.0.2`), l'installateur est joint automatiquement à la release.
 
 <details>
 <summary><b>📁 Structure du projet</b></summary>
